@@ -1162,7 +1162,7 @@ ic();route();ping();
  const gate=document.getElementById('kyy-vip-gate'),form=document.getElementById('kyy-vip-form'),input=document.getElementById('kyy-vip-password'),btn=document.getElementById('kyy-vip-submit'),err=document.getElementById('kyy-vip-error');
  const unlock=()=>{gate.hidden=true;document.body.style.overflow='';};
  document.body.style.overflow='hidden';
- fetch('/.netlify/functions/verify-login',{method:'GET',credentials:'same-origin'}).then(r=>{if(r.ok)unlock()}).catch(()=>{});
+ fetch('/.netlify/functions/verify-login',{method:'GET',credentials:'same-origin',cache:'no-store'}).then(async r=>{const data=await r.json().catch(()=>({}));if(r.ok&&data.ok===true)unlock()}).catch(()=>{});
  form.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';btn.disabled=true;btn.textContent='MEMERIKSA...';
   try{const r=await fetch('/.netlify/functions/verify-login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({password:input.value})});const data=await r.json();
    if(r.ok&&data.ok){unlock()}else{err.textContent=data.message||'Password salah. Coba lagi.';input.select()}
