@@ -40,7 +40,8 @@ exports.handler = async (event) => {
     return { statusCode: 503, headers, body: JSON.stringify({ ok: false, message: 'Login belum dikonfigurasi oleh admin.' }) };
   }
   if (event.httpMethod === 'GET') {
-    return { statusCode: validSession(event, secret) ? 200 : 401, headers, body: JSON.stringify({ ok: validSession(event, secret) }) };
+    const ok = validSession(event, secret);
+    return { statusCode: ok ? 200 : 401, headers, body: JSON.stringify({ ok }) };
   }
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, headers: { ...headers, Allow: 'GET, POST' }, body: JSON.stringify({ ok: false }) };
