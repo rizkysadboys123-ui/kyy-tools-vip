@@ -29,7 +29,7 @@ function validSession(event, secret) {
 }
 
 exports.handler = async (event) => {
-  const password = 'KYY-VIP02';
+  const password = process.env.KYY_VIP_PASSWORD;
   const secret = process.env.KYY_SESSION_SECRET;
   const headers = {
     'Content-Type': 'application/json',
